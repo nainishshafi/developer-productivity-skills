@@ -19,10 +19,12 @@
 | **`yellow`** | Primaries allocated; one or more replicas unassigned. | Check node count, disk watermarks, or `_cluster/allocation/explain`. |
 | **`red`** | One or more **primary** shards unassigned (data unavailable). | Immediate incident: inspect `_cluster/allocation/explain` and node/disk health. |
 
-## Security & Testing
+## Security, Hardening & Testing
 
-- Enable **TLS** (HTTP + Transport), **least-privilege RBAC** scoped to aliases, and **Document-Level Security (DLS)** / filtered aliases for multi-tenancy.
-- In integration tests (e.g., Testcontainers), call `_refresh` explicitly after indexing before asserting on search results.
+- **TLS Everywhere**: Enforce **TLS** on both HTTP (client/Kibana/Logstash) and Transport (inter-node) layers with automated certificate rotation.
+- **Least-Privilege RBAC & Multi-Tenancy**: Scope service accounts and analyst roles to specific aliases/data streams. Use **Document-Level Security (DLS)** / filtered aliases for tenant isolation and **Field-Level Security (FLS)** to mask PII, secrets, or auth tokens.
+- **Audit Logging & Pipeline Secrets**: Enable security audit logging (`xpack.security.audit.enabled`) to track auth failures and role changes, store credentials in **Elasticsearch/Logstash Keystores** (never plaintext configs), and restrict **Fleet / Elastic Agent** enrollment tokens.
+- **Integration Testing**: In integration tests (e.g., Testcontainers), call `_refresh` explicitly after indexing before asserting on search results.
 
 ## Performance Testing & Benchmarking
 

@@ -1,7 +1,7 @@
 ---
 name: search-engines
-description: Architectural and engineering guidance for search and analytics engines, including Elasticsearch, OpenSearch, Apache Solr, Meilisearch, Typesense, Algolia, Grafana Loki, ClickHouse, PostgreSQL FTS, SQLite FTS5, and vector/hybrid search (Qdrant, Milvus, Pinecone, Weaviate). Use when asked to "design search architecture", "choose a search engine", "elasticsearch", "opensearch", "meilisearch", "typesense", "grafana loki", "clickhouse", "postgres full-text search", "vector database", "hybrid search", "bm25", or when designing schemas, queries, relevance, or operations.
-version: 1.1.0
+description: Architectural and engineering guidance for search and analytics engines, including Elasticsearch, OpenSearch, ELK Stack (Logstash, Kibana, Elastic Security / SIEM, ECS), Apache Solr, Meilisearch, Typesense, Algolia, Grafana Loki, ClickHouse, PostgreSQL FTS, SQLite FTS5, and vector/hybrid search (Qdrant, Milvus, Pinecone, Weaviate). Use when asked to "design search architecture", "choose a search engine", "elasticsearch", "opensearch", "elk", "logstash", "kibana", "siem", "elastic security", "ecs", "meilisearch", "typesense", "grafana loki", "clickhouse", "postgres full-text search", "vector database", "hybrid search", "bm25", or when designing schemas, queries, relevance, or operations.
+version: 1.2.0
 ---
 
 # Search & Analytics Engines Skill
@@ -24,6 +24,7 @@ Load only the modules relevant to the engine or task.
   - [Architecture & Mappings](elasticsearch-opensearch/architecture-and-mappings.md)
   - [Query DSL, Relevance & Hybrid Search](elasticsearch-opensearch/query-dsl-and-hybrid.md)
   - [Operations, Performance & Security](elasticsearch-opensearch/operations-and-security.md)
+  - [SIEM on ELK & Log Pipelines](elasticsearch-opensearch/siem-and-elk.md)
 - **Instant / Site-Search Engines**: [Meilisearch, Typesense & Algolia](instant-search/meilisearch-typesense-algolia.md)
 - **Log Aggregation & Columnar OLAP**: [Grafana Loki & ClickHouse](log-and-olap/loki-and-clickhouse.md)
 - **Built-in Database Full-Text Search**: [PostgreSQL FTS, SQLite FTS5 & MongoDB](database-fts/postgres-sqlite-mongo.md)
