@@ -46,3 +46,10 @@ class FakeAccountRepository(AccountRepositoryPort):
 - Use `scope="function"` (the default) for anything that mutates state (DB transactions, in-memory repositories).
 - Use `scope="session"` only for immutable read-only resources (e.g. running Testcontainer container instance).
 - Always use `yield` in fixtures to ensure teardown runs even when tests fail.
+
+---
+
+## 4. Parallel, HPC & Distributed Testing
+
+- **Parallel & HPC** (differential equivalence vs. sequential baseline, strong/weak scaling benchmarks, `SharedMemory` RSS/leak checks, `pytest-benchmark` regression gates): see [Parallel Processing & HPC](../concurrency/parallel-and-hpc.md#6-testing--performance-verification-strategy).
+- **Distributed & Grid** (session-scoped `ray.init` / `LocalCluster` / `mpirun` fixtures, idempotency & retry fault injection, bounded-RSS backpressure tests, `cloudpickle` checks): see [Distributed Systems & Grid Computing](../concurrency/distributed-and-grid.md#5-testing--performance-verification-strategy).

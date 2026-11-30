@@ -1,7 +1,7 @@
 ---
 name: python-developer
-description: Architectural and engineering guidance for modern Python development (3.10–3.13). Covers Dependency Injection (Protocol-based structural subtyping, FastAPI Depends, dependency-injector containers), Pythonic Design Patterns (Strategy via callables, Factory classmethods, Decorator with functools.wraps, Adapter, Repository/UnitOfWork), NumPy vs Polars/Pandas data engines, Python built-in data structure selection (list, deque, set, dict, heapq, bisect, array.array), clean architecture, and asyncio hygiene. Use when designing, writing, reviewing, or refactoring Python code, or when the user asks to "write python code", "develop python service", "python dependency injection", "python design patterns", "numpy vs polars", "python data structures", "polars dataframe", "python architecture best practices", "design python backend", or "refactor python".
-version: 2.2.1
+description: Architectural and engineering guidance for modern Python development (3.10–3.13). Covers Dependency Injection (Protocol-based structural subtyping, FastAPI Depends, dependency-injector containers), Pythonic Design Patterns (Strategy via callables, Factory classmethods, Decorator with functools.wraps, Adapter, Repository/UnitOfWork), NumPy vs Polars/Pandas data engines, Python built-in data structure selection (list, deque, set, dict, heapq, bisect, array.array), clean architecture, asyncio hygiene, parallel processing & HPC (ProcessPoolExecutor, SharedMemory, Numba, free-threaded 3.13t, BLAS thread pinning), and distributed/grid computing (Ray, Dask, mpi4py, task queues). Use when designing, writing, reviewing, or refactoring Python code, or when the user asks to "write python code", "develop python service", "python dependency injection", "python design patterns", "numpy vs polars", "python data structures", "polars dataframe", "python architecture best practices", "design python backend", "refactor python", "python parallel processing", "python hpc", "python distributed systems", "python grid computing", "ray vs dask", or "mpi4py".
+version: 2.3.0
 ---
 
 # Python Developer Skill
@@ -52,5 +52,7 @@ Load only the modules relevant to the task.
 - [Memory Safety, Garbage Collection & Optimization](runtime-and-memory/memory-and-gc.md)
 - [Closures, Scope Hygiene & Function Traps](runtime-and-memory/closures-and-scope.md)
 - [Asyncio, Event Loop Hygiene & Concurrency](concurrency/asyncio-and-multitasking.md)
+- [Parallel Processing & High-Performance Computing (HPC)](concurrency/parallel-and-hpc.md)
+- [Distributed Systems & Grid Computing](concurrency/distributed-and-grid.md)
 - [Security Guidelines & Defensive Programming](security/security.md)
 - [Testing & Quality Best Practices](testing/best-practices.md)
