@@ -1,7 +1,7 @@
 ---
 name: java-developer
 description: Comprehensive architectural and engineering guidance for modern Java (17/21/25 LTS) and Spring Boot 3+. Covers zero-reflection execution (MethodHandles, VarHandle, MapStruct), low-latency architecture and mechanical sympathy (CPU cache lines, false sharing, @Contended, off-heap FFM Arena, LMAX Disruptor, Chronicle Queue), and data pipelines (Spring Batch, JdbcTemplate streaming, chunk-oriented processing without GC bottlenecks). Use when asked to "write java code", "develop java service", "java architecture best practices", "spring boot best practices", "low latency java", "spring batch pipeline", "zero reflection java", "optimize jvm", or "migrate to spring boot 3".
-version: 1.2.2
+version: 1.3.0
 ---
 
 # Java Developer Skill
@@ -27,8 +27,12 @@ When writing or refactoring Java code, use this decision matrix to select the ri
 | Feature / Abstraction | When to Use (Preferred) | When NOT to Use / Alternative | Minimum Version |
 | :--- | :--- | :--- | :--- |
 | **`record`** | Immutable data carriers, API DTOs, query projections, event payloads, composite keys. | JPA `@Entity` (Hibernate requires proxies/getters), classes requiring inheritance. | Java 16+ |
-| **`sealed interface` + Pattern Matching** | Closed algebraic data types (ADTs), domain event hierarchies, state machines where compiler must verify exhaustive switch. | Open extension points where consumers or plugins must add types without altering the interface. | Java 17+ (record patterns in 21+) |
+| **`sealed interface` + Pattern Matching** | Closed algebraic data types (ADTs), domain event hierarchies, state machines where compiler must verify exhaustive switch (including `case null` and `when` guards). | Open extension points where consumers or plugins must add types without altering the interface. | Java 17+ (record patterns & `switch` pattern matching in 21+) |
 | **Virtual Threads (`Executors.newVirtualThreadPerTaskExecutor`)** | High-throughput blocking I/O (REST calls, database queries), thread-per-task architecture. | CPU-heavy algorithms (use platform thread pool), pooling virtual threads (never pool), or code with carrier-pinning native calls. | Java 21+ |
+| **`ScopedValue`** | Immutable, lexically-scoped context propagation (request ID, tenant, auth) across virtual threads and call stacks without memory leaks. | Mutable per-thread state or legacy APIs that require `ThreadLocal.set()` mutation. | Java 25+ (JEP 506; preview in 21–24) |
+| **`SequencedCollection` / `SequencedMap`** | APIs and algorithms requiring defined encounter order (`getFirst()`, `getLast()`, `reversed()`, `firstEntry()`). | Unordered `Set`/`Map` contracts where encounter order is meaningless. | Java 21+ (JEP 431) |
+| **Stream `Gatherers`** | Custom intermediate stream operations (`windowFixed`, `windowSliding`, `scan`, `mapConcurrent`, custom `Gatherer.ofSequential`). | Simple `map`/`filter`/`collect` pipelines where built-in ops already suffice. | Java 24+ (JEP 485) |
+| **Flexible Constructor Bodies** | Validating arguments or computing derived values *before* `super(...)` or `this(...)` without static helper methods. | Complex side-effecting logic or referencing `this` before `super(...)` completes. | Java 25+ (JEP 513) |
 | **`CompletableFuture`** | Fan-out/fan-in aggregation pipelines, combining independent async services, non-blocking callback chaining. | Simple sequential blocking calls on Java 21+ (use Virtual Threads instead for cleaner imperative flow). | Java 8+ |
 | **`MethodHandles` / `VarHandle`** | High-performance dynamic invocations, atomic field CAS, and memory fences with full JIT inlining and zero boxing. | Standard `java.lang.reflect.Method` or `sun.misc.Unsafe` (deprecated in modern Java). | Java 9+ |
 | **FFM API (`Arena`, `MemorySegment`)** | Off-heap direct memory buffers, memory-mapped files, zero-copy native interop immune to GC pauses. | Small short-lived objects that escape analysis already allocates on stack/registers. | Java 22+ (JEP 454) |

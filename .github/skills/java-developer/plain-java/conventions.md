@@ -1,19 +1,22 @@
 # Plain Java Guidelines & Best Practices
 
-## 1. Modern Language Features (Java 17 / 21+)
+## 1. Modern Language Features (Java 17–25)
 
 - **Records**: Use records for immutable data carriers and DTOs instead of boilerplate classes.
   ```java
   public record OrderDto(UUID id, BigDecimal amount, OrderStatus status) {}
   ```
-- **Pattern Matching & Switch Expressions**: Prefer exhaustive switch expressions over chained `if-else`.
+- **Pattern Matching & Switch Expressions (Java 21+)**: Prefer exhaustive switch expressions over chained `if-else`.
+  - **Null handling**: Handle `null` directly with `case null -> ...` or `case null, default -> ...` instead of pre-checking `if (x == null)` (without `case null`, `switch` throws `NullPointerException`).
+  - **Dominance & ordering**: Place guarded (`when`) and more specific patterns *before* unguarded or broader patterns, or the compiler rejects the dominated branch.
+  - **Nested record patterns & qualified enums**: Deconstruct nested records directly (`case Order(Customer(var id, _), var total)`) and mix qualified enum constants (`case Status.FAILED`) with record/type patterns in the same `switch`.
   ```java
   return switch (status) {
       case PENDING -> processOrder(order);
       case COMPLETED, CANCELLED -> noOp();
   };
   ```
-- **Sealed Types + Record Patterns (Java 21)**: Model closed hierarchies with `sealed` interfaces; switch over them exhaustively without a `default` branch so the compiler flags missing cases.
+- **Sealed Types + Record Patterns (Java 21+)**: Model closed hierarchies with `sealed` interfaces; switch over them exhaustively without a `default` branch so the compiler flags missing cases.
   ```java
   sealed interface Shape permits Circle, Square {}
   record Circle(double r) implements Shape {}
@@ -21,13 +24,24 @@
 
   double area(Shape s) {
       return switch (s) {
+          case null -> 0.0;
           case Circle(var r) when r > 0 -> Math.PI * r * r;
-          case Circle _ -> 0.0;
+          case Circle _ -> 0.0; // must follow guarded Circle(var r)
           case Square(var side) -> side * side;
       };
   }
   ```
-- **Unnamed Variables (`_`, Java 22+)**: Use `_` for unused lambda parameters, catch blocks, or pattern variables (`catch (NumberFormatException _)`, `map.forEach((k, _) -> ...)`).
+- **Unnamed Variables & Patterns (`_`, Java 22+)**: Use `_` for unused lambda parameters, catch blocks, or pattern variables (`catch (NumberFormatException _)`, `map.forEach((k, _) -> ...)`).
+- **Flexible Constructor Bodies (Java 25+, JEP 513)**: Validate arguments and compute derived values *before* `super(...)` or `this(...)` instead of extracting static helper methods (do not read `this` fields before `super(...)` completes).
+  ```java
+  public PositiveAmount(BigDecimal raw) {
+      if (raw == null || raw.signum() <= 0) throw new IllegalArgumentException("Must be > 0");
+      super(raw.setScale(2, RoundingMode.HALF_UP));
+  }
+  ```
+- **Module Import Declarations (Java 25+, JEP 511)**: Use `import module java.base;` to import all exported packages of a module cleanly in scripts or services (resolve any ambiguous simple names with explicit single-type imports).
+- **Compact Source Files & `IO` (Java 25+, JEP 512)**: For small CLI utilities or scripts, use instance `void main()` without a `class` wrapper and `IO.println(...)` / `IO.readln(...)`.
+- **Markdown Documentation Comments (Java 23+, JEP 467)**: Prefer `///` Markdown Javadoc comments over HTML `<p>` / `<code>` tags for cleaner API docs.
 - **Text Blocks**: Use `"""` for multi-line JSON, SQL, or template strings.
 - **`var`**: Use for local variables when the type is obvious from the right-hand side; avoid when it hides meaning.
 - **Virtual Threads (Java 21+)**: Prefer virtual threads (`Executors.newVirtualThreadPerTaskExecutor()`) for I/O-bound throughput over heavy thread pools. See [Concurrency Guide](concurrency.md) for pinning and thread models.

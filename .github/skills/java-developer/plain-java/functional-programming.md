@@ -68,7 +68,29 @@ public CompletableFuture<InvoiceDto> checkout(UUID orderId) {
 - **Name pipeline steps**: If a lambda exceeds two lines, extract it into a named private pure method.
 - **Fail fast with types**: Return `Optional<T>` or a domain result type (e.g., a sealed `Result<T>` interface — not in the JDK) instead of throwing checked exceptions inside functional pipelines.
 - **Collect & reduce correctly**: Use `Stream.toList()` (unmodifiable) by default; `Collectors.groupingBy` / `toMap` (supply a merge function when keys can collide). Use primitive streams (`mapToInt`, `mapToLong`, `mapToDouble`) for numeric reductions to avoid boxing.
-- **Stream Gatherers (Java 24+)**: Use `stream.gather(Gatherers.windowFixed(n))`, `windowSliding(n)`, `scan(...)`, or `mapConcurrent(maxConcurrency, fn)` for custom intermediate operations without collecting into intermediate lists.
+- **Stream Gatherers (Java 24+, JEP 485)**: Use `stream.gather(...)` for custom intermediate operations (batching, sliding windows, running scans, concurrent mapping) without collecting into intermediate lists:
+  ```java
+  // Built-in gatherers: windowFixed, windowSliding, fold, scan, mapConcurrent
+  List<List<Order>> batches = orders.stream()
+      .gather(Gatherers.windowFixed(100))
+      .toList();
+
+  // Concurrent I/O mapping with bounded virtual-thread concurrency
+  List<Receipt> receipts = orders.stream()
+      .gather(Gatherers.mapConcurrent(16, paymentClient::charge))
+      .toList();
+
+  // Custom stateful gatherer (e.g., deduplicate consecutive elements)
+  Gatherer<String, ?, String> distinctAdjacent = Gatherer.ofSequential(
+      () -> new Object() { String prev; },
+      (state, elem, downstream) -> {
+          if (!Objects.equals(state.prev, elem)) {
+              state.prev = elem;
+              return downstream.push(elem);
+          }
+          return true;
+      });
+  ```
 
 ### Anti-Patterns to Avoid
 - **Side effects inside `.map()` or `.filter()`**: Never update database records, mutate collections, or trigger I/O inside mapping operations.

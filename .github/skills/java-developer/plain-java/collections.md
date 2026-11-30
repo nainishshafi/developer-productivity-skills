@@ -56,8 +56,12 @@ List<String> names = users.stream().map(User::name).toList(); // Java 16+, unmod
 - Avoid `Arrays.asList(...)` when true immutability is needed — it allows `set()`, permits `null`, and is backed by the original array.
 - `Collections.unmodifiableList(x)` is only a *view* — changes to `x` still show through. Use `List.copyOf` for a true snapshot.
 
-### Sequenced Collections (Java 21+)
-Use `getFirst()`, `getLast()`, `reversed()` on `List`, `Deque`, `LinkedHashSet`/`LinkedHashMap` instead of `list.get(list.size() - 1)`.
+### Sequenced Collections (Java 21+, JEP 431)
+Java 21 introduces `SequencedCollection<E>`, `SequencedSet<E>`, and `SequencedMap<K, V>` for collections with a defined encounter order (`List`, `Deque`, `LinkedHashSet`, `SortedSet`, `LinkedHashMap`, `SortedMap`):
+- **Use in APIs**: Accept or return `SequencedCollection<T>` / `SequencedMap<K, V>` when encounter order is part of the contract, rather than overly broad `Collection` or overly rigid `List`.
+- **Uniform Access & Mutation**: Use `getFirst()`, `getLast()`, `addFirst(...)`, `addLast(...)`, `removeFirst()`, `removeLast()`, and `reversed()` (returns a live reverse-ordered view without copying) instead of `list.get(list.size() - 1)` or manual index math.
+- **`SequencedMap` Operations**: Use `firstEntry()`, `lastEntry()`, `pollFirstEntry()`, `pollLastEntry()`, `putFirst(k, v)`, `putLast(k, v)`, and ordered views `sequencedKeySet()`, `sequencedValues()`, `sequencedEntrySet()`.
+- **Unmodifiable Views**: When exposing an unmodifiable sequenced view, use `Collections.unmodifiableSequencedCollection(c)`, `unmodifiableSequencedSet(s)`, or `unmodifiableSequencedMap(m)`.
 
 ---
 

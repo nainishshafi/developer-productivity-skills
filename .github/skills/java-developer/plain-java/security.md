@@ -56,6 +56,7 @@ Directives for writing secure Java code, preventing OWASP Top 10 vulnerabilities
 - **Random Numbers**: Always use `java.security.SecureRandom` for cryptographic keys, tokens, and salts. Never use `java.util.Random` or `Math.random()`.
 - **Password Hashing**: Use modern adaptive hashing algorithms: **Argon2id** (preferred), **BCrypt**, or **PBKDF2**. Never use MD5, SHA-1, or plain SHA-256 for passwords.
 - **Symmetric Encryption**: Use authenticated encryption like **AES-GCM** (256-bit) rather than vulnerable modes like AES-CBC or AES-ECB.
+- **Modern Key Derivation & Encapsulation**: Use the standard **`KDF` API (Java 25+, JEP 510)** (e.g., `KDF.getInstance("HKDF-SHA256")`) for key derivation and **`KEM` API (Java 21+, JEP 452)** for key encapsulation instead of custom key-splitting or third-party wrappers.
 
 ---
 

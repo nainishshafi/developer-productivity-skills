@@ -30,10 +30,16 @@
    }
    ```
 3. **Avoid for CPU-Heavy Tasks**: Virtual threads do not make compute faster; use standard platform thread pools sized to available CPU cores (`Runtime.getRuntime().availableProcessors()`).
-4. **`ThreadLocal` Memory Bloat**:
-   - In platform pools, thousands of requests reuse a few dozen threads. In Java 21, spawning 100,000 virtual threads each holding a `ThreadLocal` copies data 100,000 times, causing rapid heap exhaustion.
-   - *Mitigation*: Prefer passing request context explicitly via parameters or use `ScopedValue` (preview in Java 21, final in 25).
-   - If a library leaks thread-locals, disable them when spawning:
+4. **`ThreadLocal` Memory Bloat vs. `ScopedValue` (Java 25+, JEP 506)**:
+   - In platform pools, thousands of requests reuse a few dozen threads. In Java 21+, spawning 100,000 virtual threads each holding a `ThreadLocal` copies data 100,000 times, causing rapid heap exhaustion and requiring manual `remove()`.
+   - *Mitigation*: Prefer passing request context explicitly via parameters, or use **`ScopedValue`** (final in Java 25, preview in 21–24). `ScopedValue` is immutable, lexically scoped (auto-unbound on exit), and safely inherited by child virtual threads without copying:
+     ```java
+     private static final ScopedValue<RequestContext> CTX = ScopedValue.newInstance();
+
+     ScopedValue.where(CTX, requestCtx).run(() -> handleRequest());
+     // Inside handleRequest(): RequestContext ctx = CTX.get();
+     ```
+   - If a legacy library leaks thread-locals, disable them when spawning:
      ```java
      Thread.ofVirtual().allowSetThreadLocals(false).name("worker-", 0).start(runnable);
      ```
