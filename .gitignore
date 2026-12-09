@@ -11,6 +11,8 @@
 .github/skills/boomi-developer/**
 .github/skills/sailpoint-developer/
 .github/skills/sailpoint-developer/**
+.github/skills/sync-skills/
+.github/skills/sync-skills/**
 !.secrets.baseline
 
 # MCP Servers
