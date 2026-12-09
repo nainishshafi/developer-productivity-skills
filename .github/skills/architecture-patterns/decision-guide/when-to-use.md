@@ -2,6 +2,9 @@
 
 Choosing an application architecture is about **managing the cost of change**. Every pattern optimizes for a different axis of change and imposes a different structural tax.
 
+> [!NOTE]
+> Looking for **macro-architecture** guidance (deployables, database isolation, **Traditional Monolith vs. Modular Monolith vs. Microservices**, and avoiding a **Distributed Monolith**)? See [Monolith, Modular Monolith & Microservices](../patterns/monolith-and-modular-monolith.md).
+
 ---
 
 ## 1. Quick Decision Matrix

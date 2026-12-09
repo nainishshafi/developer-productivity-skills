@@ -16,7 +16,7 @@ Before recommending stacks or generating diagrams, apply these 5 architectural h
 
 1. **Modular Monolith First Over Premature Microservices**:
    - Avoid distributed systems overhead (network serialization, eventual consistency, distributed transactions, split-brain failure modes) until team structure or orthogonal scaling vectors strictly demand service boundaries.
-   - Start with a well-factored modular monolith with clean domain boundaries. Keep components decoupled so they can be extracted into microservices later without rewriting domain logic.
+   - Start with a well-factored modular monolith with clean domain boundaries. Keep components decoupled so they can be extracted into microservices later without rewriting domain logic. See [Monolith, Modular Monolith & Microservices](file:///.github/skills/architecture-patterns/patterns/monolith-and-modular-monolith.md).
    - Guard against premature abstraction by referencing [Detect Overengineering](file:///.github/skills/detect-overengineering/SKILL.md).
 
 2. **Spend "Innovation Tokens" Sparingly (Boring Technology Defaults)**:

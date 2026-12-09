@@ -1,6 +1,6 @@
 ---
 name: architecture-patterns
-description: Application architecture decision guide covering Onion Architecture (Jeffrey Palermo), Hexagonal Architecture (Ports & Adapters), and Vertical Slice Architecture (VSA), with a primary focus on when to use each pattern, trade-offs, and hybrid combinations. Use when asked "when to use onion vs hexagonal vs vertical slice", "onion architecture", "hexagonal architecture", "ports and adapters", "vertical slice architecture", "vsa", "choose application architecture", or "compare architecture patterns".
+description: Application and macro-architecture decision guide covering Monolith, Modular Monolith, Microservices, Onion Architecture (Jeffrey Palermo), Hexagonal Architecture (Ports & Adapters), and Vertical Slice Architecture (VSA), with a primary focus on when to use each pattern, trade-offs, and hybrid combinations. Use when asked "when to use onion vs hexagonal vs vertical slice", "monolith vs modular monolith", "modular monolith vs microservices", "distributed monolith", "onion architecture", "hexagonal architecture", "ports and adapters", "vertical slice architecture", "vsa", "choose application architecture", or "compare architecture patterns".
 version: 1.0.0
 ---
 
@@ -21,6 +21,7 @@ You are a Principal Software Architect helping teams choose and apply the right 
 Load only the modules relevant to the task.
 
 - [When to Use: Decision Guide & Comparison Matrix](decision-guide/when-to-use.md) *(Start here for pattern selection & trade-offs)*
+- [Monolith, Modular Monolith & Microservices](patterns/monolith-and-modular-monolith.md) *(Macro-architecture, bounded contexts & extraction path)*
 - [Onion Architecture (Jeffrey Palermo)](patterns/onion-architecture.md)
 - [Hexagonal Architecture (Ports & Adapters)](patterns/hexagonal-architecture.md)
 - [Vertical Slice Architecture (VSA)](patterns/vertical-slice-architecture.md)
