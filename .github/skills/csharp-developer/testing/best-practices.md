@@ -51,6 +51,21 @@ public class OrderServiceTests
 }
 ```
 
+### Time Mocking (.NET 8+)
+Prefer injecting `TimeProvider` over `DateTime.Now`. Use `FakeTimeProvider` from `Microsoft.Extensions.TimeProvider.Testing` to control time in tests.
+
+```csharp
+// In production code:
+public class TokenService(TimeProvider timeProvider) {
+    public bool IsExpired(Token t) => t.ExpiresAt < timeProvider.GetUtcNow();
+}
+
+// In test:
+var fakeTime = new FakeTimeProvider();
+fakeTime.SetUtcNow(new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero));
+var service = new TokenService(fakeTime);
+```
+
 ---
 
 ## 3. Integration Testing with `WebApplicationFactory` & Testcontainers

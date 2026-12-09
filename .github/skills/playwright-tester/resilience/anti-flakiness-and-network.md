@@ -96,3 +96,27 @@ test('displays fallback banner when inventory service is unavailable', async ({ 
   // Trigger inventory lookup and assert graceful error state...
 });
 ```
+
+---
+
+## 5. Layout, Alignment & Visual Regression Checks
+
+Text and visibility assertions (`toBeVisible()`, `toContainText()`) pass even when CSS layouts are broken (misaligned side-by-side panels, unequal column widths, or overflowing `<pre>` blocks). For multi-column or symmetric UIs, assert geometry with `boundingBox()` or visual snapshots:
+
+```typescript
+test('side-by-side panels align at desktop viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+
+  const left = await page.getByTestId('left-panel').boundingBox();
+  const right = await page.getByTestId('right-panel').boundingBox();
+  expect(left).not.toBeNull();
+  expect(right).not.toBeNull();
+
+  // Equal width, top edge, and height (1px tolerance for subpixel rounding)
+  expect(Math.abs(left!.width - right!.width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(left!.y - right!.y)).toBeLessThanOrEqual(1);
+  expect(Math.abs(left!.height - right!.height)).toBeLessThanOrEqual(1);
+});
+```
+
+> **Tip:** For full visual regression coverage, pair geometry checks with `await expect(page).toHaveScreenshot()` once the UI layout is stable.

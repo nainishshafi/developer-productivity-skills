@@ -1,7 +1,7 @@
 ---
 name: csharp-developer
 description: Expert guidelines for modern C# (12/13, .NET 8 LTS / .NET 9), ASP.NET Core, Minimal APIs, MVC, MVVM (WPF, .NET MAUI), EF Core, Dapper, Polly resilience, memory hygiene, Spans, Channels, and xUnit testing. Use when writing, reviewing, refactoring, or optimizing C# or .NET applications.
-version: 1.2.0
+version: 1.2.1
 ---
 
 # C# Developer Skill

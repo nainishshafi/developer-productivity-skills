@@ -11,6 +11,7 @@ Strategies for writing fast, deterministic, maintainable tests in modern TypeScr
   ```
   Replace the example path with affected tests. Require exit code 0 and no diagnostics; this focused command does not inherit project aliases or other omitted options.
 - Prefer the runner's native mock/spy API over assignment to imported module members. A Node member such as `fs.lstatSync` can be readonly in TypeScript declarations even when writable at runtime. With `node:test`, use `t.mock.method` and restore through the mock API in cleanup or `finally`. Verify the target is mockable for the actual module format; do not cast away readonly errors to force assignment.
+- **Date Mocking**: When mocking the `Date` object, ensure that static methods such as `Date.now()`, `Date.parse()`, and `Date.UTC` are also covered to maintain consistency across the entire call stack, especially for expiration and non-future validation checks.
 
 ---
 

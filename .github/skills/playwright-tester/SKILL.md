@@ -1,7 +1,7 @@
 ---
 name: playwright-tester
 description: Architectural and engineering guidance for End-to-End (E2E) browser test automation using Microsoft Playwright across TypeScript/Node.js, Python, Java, and C# / .NET. Covers playwright.config.ts setup, Page Object Model (POM), resilient accessible locators, web-first assertions, auto-waiting, storageState auth reuse, network mocking (page.route), Trace Viewer diagnostics, and CI parallel sharding. Use when asked to "write playwright tests", "playwright e2e", "e2e browser test", "test with playwright", "playwright page object", "playwright locators", "playwright c#", "playwright java", or "playwright trace".
-version: 1.0.0
+version: 1.0.1
 ---
 
 # Playwright Tester

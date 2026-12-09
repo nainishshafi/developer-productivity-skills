@@ -46,6 +46,7 @@ class FakeAccountRepository(AccountRepositoryPort):
 - Use `scope="function"` (the default) for anything that mutates state (DB transactions, in-memory repositories).
 - Use `scope="session"` only for immutable read-only resources (e.g. running Testcontainer container instance).
 - Always use `yield` in fixtures to ensure teardown runs even when tests fail.
+- **Time Mocking**: Never rely on `datetime.now()` in logic you want to test deterministically. Inject a `Clock` / `DateTimeProvider` or use libraries like `freezegun` / `pytest-freezegun` to freeze time at a specific point.
 
 ---
 
