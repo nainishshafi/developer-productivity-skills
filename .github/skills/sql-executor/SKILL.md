@@ -1,7 +1,7 @@
 ---
 name: sql-executor
 description: Practitioner guidance for querying, tuning, validating, and troubleshooting enterprise databases (SQL Server, Oracle, PostgreSQL, SQLite, MongoDB, MS Access, MySQL) via the sql-connector MCP server. Covers multi-engine joins, query optimization methods, GIN/GiST/BRIN indexing, stored procedures, TVFs, Oracle cursors, CTEs, #temp tables, OLAP cubing, window functions, and cohort analytics. Use when asked to "write a sql join", "optimize sql query", "tune database index", "query optimization", "sql performance tuning", "sql cube", "grouping sets", "sql cohort analysis", "postgres gin index", "oracle cursor", "sql stored procedure", "sql cte", or "run database queries".
-version: 1.5.0
+version: 1.5.1
 ---
 
 # SQL Executor
@@ -39,6 +39,7 @@ A query is **sargable** (Search Argument Able) when the database engine can seek
 | `WHERE varchar_key = 1042` *(numeric literal)* | `WHERE varchar_key = '1042'` | Implicit data type conversion casts every column value. |
 | `WHERE name LIKE '%smith'` | `WHERE name LIKE 'smith%'` *(or GIN/trigram index)* | Leading wildcard prevents root-to-leaf B-tree navigation. |
 | `WHERE status <> 'DELETED'` | `WHERE status IN ('ACTIVE', 'PENDING', 'SUSPENDED')` | Inequality/negation cannot isolate a B-tree search range. |
+| `WHERE name = "Changed"` *(double quotes)* | `WHERE name = 'Changed'` *(single quotes)* | SQLite treats double quotes as column identifiers, not string literals. |
 
 ---
 

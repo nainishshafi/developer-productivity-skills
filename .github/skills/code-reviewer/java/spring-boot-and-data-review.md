@@ -28,6 +28,8 @@ Audit guide for Spring Boot 3+, Spring Data JPA, Hibernate, and Transaction mana
   - Are queries marked with `@Transactional(readOnly = true)` to disable Hibernate dirty checking and optimize DB snapshot memory?
 - [ ] **Rollback Exceptions**:
   - Does `@Transactional` declare `rollbackFor = Exception.class` if checked exceptions must trigger rollback? (Spring only rolls back on `RuntimeException` by default).
+- [ ] **Dual-Write & External Call Atomicity**:
+  - Does a service mutate an external REST/workflow API and a local DB without compensation or retry recovery? `@Transactional` cannot roll back an external HTTP call; verify bounded DB retries plus compensating rollback (e.g., deleting a created remote workflow/resource) or, for non-reversible actions (e.g., completing a task), external history/status checks on retry, and avoid holding DB transactions open across slow network I/O.
 
 ---
 

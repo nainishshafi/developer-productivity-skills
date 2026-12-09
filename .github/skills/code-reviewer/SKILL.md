@@ -1,7 +1,7 @@
 ---
 name: code-reviewer
 description: Conducts rigorous, senior-level code reviews across languages (Python, TypeScript/JavaScript, React/Next.js, Java, C#, Go, SQL, PowerShell). Audits code changes for logical correctness, edge-case coverage, error handling, security, maintainability, clean code principles, testability, single source of truth (SSOT), distributed caching/queues, database performance, and algorithmic efficiency. Use when asked to "review code", "code review", "review pull request", "audit code changes", "code review checklist", or "review this diff".
-version: 1.4.3
+version: 1.4.4
 ---
 
 # Code Reviewer Skill
@@ -51,6 +51,7 @@ Evaluate every code change against these 7 dimensions:
 ### 3. Error Handling & Resilience
 - Are exceptions specific, or are broad catch blocks silently swallowing errors?
 - Do async calls have timeouts, retry limits, and cancellation handling (`AbortController` / `CancellationToken`)?
+- **Dual-Write & Cross-System Atomicity**: When mutating both an external REST/workflow/broker API and a local database, what happens if the DB write fails after the remote call succeeds? Verify bounded DB retries plus compensating rollback (e.g., deleting a created remote resource/workflow) or, for non-reversible actions (e.g., completing a workflow task), external history/status verification on retry so partial failures do not leave orphaned, out-of-sync, or unretryable state (`[P0 - Blocker]` / `[P1 - Major]`).
 - Does the system fail fast with informative error messages that do not leak sensitive internals?
 - Are defects isolated and verified before patching? (Consult [Troubleshoot and Fix](file:///.github/skills/troubleshoot-and-fix/SKILL.md)).
 
