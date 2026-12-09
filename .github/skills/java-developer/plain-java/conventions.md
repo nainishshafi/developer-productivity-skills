@@ -59,6 +59,7 @@
 - Avoid returning `null`. Return `Optional<T>` for single optional values or empty collections (`List.of()`).
 - Use `Optional` only as a return type — not for fields, parameters, or collection elements. Never call `.get()` without a check; prefer `orElseThrow()`, `map()`, `orElse()`.
 - Validate constructor/method arguments early (`Objects.requireNonNull`, compact record constructors).
+- **Text-block trailing whitespace**: Java text blocks strip trailing spaces on each line (so `""" ... RETURNING """ + COLUMNS` becomes `RETURNINGid`); put separating spaces inside the concatenated constant (`" RETURNING " + COLUMNS`).
 
 ## 4. Resource & Exception Management
 

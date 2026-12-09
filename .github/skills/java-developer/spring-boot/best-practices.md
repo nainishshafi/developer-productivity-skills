@@ -33,6 +33,8 @@
 - Use `RestClient` (Boot 3.2+) or `@HttpExchange` declarative interfaces for synchronous calls, `WebClient` only in reactive apps. Avoid `RestTemplate` in new code.
 - Always configure connect/read timeouts on outbound clients, and apply bounded retries with backoff/jitter or circuit breakers (Resilience4j / `@Retryable`) for transient failures.
 - Ensure mutating endpoints (`POST`/`PATCH`) are idempotent (e.g., via `Idempotency-Key` or unique business constraints).
+- **`JdbcClient` parameter binding**: Never mix `.paramSource(...)` with `.param(...)` in a single `JdbcClient` statement (`IllegalStateException`); keep all bound fields (including defaults) on the parameter record or bind all via `.param(...)`.
+- **SQLite / `schema.sql` unique index upgrades**: `CREATE UNIQUE INDEX IF NOT EXISTS` is a no-op if a non-unique index with that name already exists; `DROP INDEX IF EXISTS` before `CREATE UNIQUE INDEX` when upgrading existing `.db` files.
 - Enable graceful shutdown (`server.shutdown=graceful`, default in Boot 3.4+) so in-flight requests finish during rolling deployments.
 - On Java 21+, enable virtual threads with `spring.threads.virtual.enabled=true` instead of tuning Tomcat thread pools.
 - Boot 3 uses `jakarta.*` packages — never mix in `javax.persistence` / `javax.validation`.
