@@ -279,6 +279,7 @@ Write the generated document to `ARCHITECTURE.md` in the project root (or user-c
 
 ## Repository Skill Integrations
 
+- **[Architecture Patterns](file:///.github/skills/architecture-patterns/SKILL.md)**: Choose the internal application structure (Onion Architecture, Hexagonal / Ports & Adapters, or Vertical Slice Architecture) based on domain complexity, I/O isolation, and feature velocity.
 - **[Agent Orchestrator](file:///.github/skills/agent-orchestrator/SKILL.md)**: Pass the generated `ARCHITECTURE.md` into Stage 1 (`plan`) as the authoritative design blueprint.
 - **[LLM-as-Judge](file:///.github/skills/llm-as-judge/SKILL.md)**: Arbitrate architectural disputes and compare ADR options using the 4 Evaluator Archetypes (Pessimist, Contrarian, Pragmatist, Specialist).
 - **[Detect Overengineering](file:///.github/skills/detect-overengineering/SKILL.md)**: Audit proposed architectures to eliminate unnecessary layer indirection, premature microservices, or speculative factory patterns.
