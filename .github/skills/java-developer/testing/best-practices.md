@@ -189,22 +189,20 @@ The Spring test runner caches application contexts across tests. A rebuild occur
 
 ## 6. Architecture Testing (ArchUnit)
 
-Ensure architectural rules and layering are automatically validated on every build:
+Ensure architectural boundaries, slice isolation, naming conventions, API/persistence guardrails, and frozen legacy baselines are automatically validated on every build without booting Spring:
+
 ```java
-@AnalyzeClasses(packages = "com.example.app")
+@AnalyzeClasses(packages = "com.example.app", importOptions = ImportOption.DoNotIncludeTests.class)
 class ArchitectureTest {
 
     @ArchTest
     static final ArchRule controllers_should_not_depend_on_repositories =
         noClasses().that().resideInAPackage("..controller..")
             .should().dependOnClassesThat().resideInAPackage("..repository..");
-
-    @ArchTest
-    static final ArchRule services_should_be_transactional_at_boundary =
-        classes().that().resideInAPackage("..service..")
-            .should().onlyBeAccessed().byClassesThat().resideInAnyPackage("..controller..", "..service..");
 }
 ```
+
+See [Architecture Testing with ArchUnit](archunit.md) for complete rules covering layered/hexagonal boundaries, modular monolith slice isolation, naming/annotation checks, `@Entity` exposure & field-injection guardrails, and `FreezingArchRule` legacy debt baselines.
 
 ---
 

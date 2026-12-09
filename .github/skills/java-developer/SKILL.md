@@ -1,7 +1,7 @@
 ---
 name: java-developer
-description: Comprehensive architectural and engineering guidance for modern Java (17/21/25 LTS) and Spring Boot 3+. Covers zero-reflection execution (MethodHandles, VarHandle, MapStruct), low-latency architecture and mechanical sympathy (CPU cache lines, false sharing, @Contended, off-heap FFM Arena, LMAX Disruptor, Chronicle Queue), and data pipelines (Spring Batch, JdbcTemplate streaming, chunk-oriented processing without GC bottlenecks). Use when asked to "write java code", "develop java service", "java architecture best practices", "spring boot best practices", "low latency java", "spring batch pipeline", "zero reflection java", "optimize jvm", or "migrate to spring boot 3".
-version: 1.3.0
+description: Comprehensive architectural and engineering guidance for modern Java (17/21/25 LTS) and Spring Boot 3+. Covers zero-reflection execution (MethodHandles, VarHandle, MapStruct), low-latency architecture and mechanical sympathy (CPU cache lines, false sharing, @Contended, off-heap FFM Arena, LMAX Disruptor, Chronicle Queue), data pipelines (Spring Batch, JdbcTemplate streaming, chunk-oriented processing without GC bottlenecks), and ArchUnit architecture testing. Use when asked to "write java code", "develop java service", "java architecture best practices", "spring boot best practices", "low latency java", "spring batch pipeline", "zero reflection java", "optimize jvm", "migrate to spring boot 3", or "archunit testing".
+version: 1.3.1
 ---
 
 # Java Developer Skill
@@ -87,3 +87,9 @@ Load only the modules relevant to the task.
 - [Spring Boot Best Practices](spring-boot/best-practices.md)
 - [Modernization & Migration (JSP/Webflow to Spring Boot 3)](spring-boot/modernization.md)
 - [Testing & Quality Best Practices](testing/best-practices.md)
+- [Architecture Testing with ArchUnit](testing/archunit.md)
+
+### Code Review & Quality Audits
+- [Java Code Review & Clean Code Rubric](code-review/java-code-review-and-clean-code.md)
+- [Concurrency, Performance & JVM Code Review](code-review/concurrency-performance-and-jvm-review.md)
+- [Spring Boot & Persistence Code Review](code-review/spring-boot-and-persistence-review.md)
