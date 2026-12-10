@@ -8,6 +8,7 @@ Manage server data caching, background revalidation, optimistic updates, and cac
 
 - **Server state is NOT client state**: It is remote, asynchronous, shared across clients, and can become stale without your knowledge.
 - **Never duplicate server state into Zustand or `useState`**: Storing query data in a client store creates dual sources of truth and cache desynchronization. Use TanStack Query as the dedicated server cache store.
+- **Never blind-cast `fetch()` JSON (`as T`)**: Validate/normalize backend payloads at the API boundary (e.g., `camelCase` vs `snake_case` field names) and cover the adapter with Vitest unit tests so backend shape changes fail fast instead of silently rendering `undefined`.
 
 ---
 

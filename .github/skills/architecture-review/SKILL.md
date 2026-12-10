@@ -1,7 +1,7 @@
 ---
 name: architecture-review
 description: Conducts rigorous architecture reviews of codebases, ADRs, RFCs, and system designs using a structured checklist covering macro-architecture (Monolith, Modular Monolith, Microservices), module boundaries, data ownership, dependency direction, distributed resilience, and over-engineering. Use when asked to "review architecture", "architecture review", "audit system architecture", "review adr", "review rfc", "check module boundaries", "architecture checklist", or "audit microservices".
-version: 1.0.0
+version: 1.0.1
 ---
 
 # Architecture Review

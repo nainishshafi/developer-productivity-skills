@@ -22,6 +22,7 @@ Use this checklist when reviewing a codebase, ADR, RFC, or pull request. Mark ea
 - [ ] **Inward Dependency Direction** *(Onion / Hexagonal)*: Domain core has zero dependencies on ORMs, web frameworks, or external SDKs.
 - [ ] **Feature Cohesion** *(Vertical Slice)*: Feature slices are self-contained without forced cross-slice abstraction or copy-pasted business invariants.
 - [ ] **No Over-Engineering**: No 1:1 single-implementation interfaces (`IService` → `Service`), redundant DTO mapping layers, or speculative abstractions.
+- [ ] **Thin Composition Root & Config-Driven Adapters**: When domain/layer folders are used, the entrypoint (`main.py`, `app.ts`, `Program.cs`) stays a thin composition root (wiring DI, lifecycle, and mounted routers) rather than holding all route handlers inline, and adapters read shared defaults/scopes from config rather than hardcoding cross-domain lists.
 
 ## 4. Distributed Systems & Network Resilience *(Microservices & External I/O)*
 - [ ] **Strict Idempotency Keys**: All mutating, payment, promo, and cashback endpoints enforce idempotency keys across retries and concurrent requests.
@@ -32,5 +33,6 @@ Use this checklist when reviewing a codebase, ADR, RFC, or pull request. Mark ea
 ## 5. Runtime Isolation & Operability *(Monoliths & Services)*
 - [ ] **Scoped Transactions**: Database transactions stay within a single module/aggregate; no long-held or cross-module transactions.
 - [ ] **Resource Pool Isolation (Bulkheads)**: Heavy/noisy workloads (batch reports, exports) cannot starve shared DB connection pools or HTTP worker threads.
+- [ ] **Graceful Shutdown & Task Draining**: Background task managers drain or cancel in-flight tasks via lifecycle hooks (`lifespan`, `SIGTERM`) on shutdown.
 - [ ] **Automated Architecture Fitness Tests**: Module boundaries and cycle checks are enforced in CI (`Spring Modulith`, `ArchUnit`, `NetArchTest`, `eslint-plugin-boundaries`, `import-linter`).
 - [ ] **Vendor-Neutral Observability**: Structured logging, metrics, and distributed tracing (OpenTelemetry) are wired across module/service boundaries.

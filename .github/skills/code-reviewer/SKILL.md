@@ -1,7 +1,7 @@
 ---
 name: code-reviewer
 description: Conducts rigorous, senior-level code reviews across languages (Python, TypeScript/JavaScript, React/Next.js, Java, C#, Go, SQL, PowerShell). Audits code changes for logical correctness, edge-case coverage, error handling, security, maintainability, clean code principles, testability, single source of truth (SSOT), distributed caching/queues, database performance, and algorithmic efficiency. Use when asked to "review code", "code review", "review pull request", "audit code changes", "code review checklist", or "review this diff".
-version: 1.4.4
+version: 1.4.5
 ---
 
 # Code Reviewer Skill
@@ -47,6 +47,7 @@ Evaluate every code change against these 7 dimensions:
 - **Composition Over Inheritance**: Are deep inheritance hierarchies ($\ge 3$ levels), god base classes (`BaseService`, `BaseController`), or fragile `virtual`/`override` hooks avoided in favor of collaborator composition, `sealed`/`final` classes, `Protocol`s, or discriminated unions?
 - Are abstractions warranted, or is there layer bloat and premature design patterns? (Consult [Detect Overengineering](file:///.github/skills/detect-overengineering/SKILL.md)).
 - Is there clean separation of concerns between domain logic, data persistence, and transport layers?
+- **Thin Entrypoints & Full-Scope Inspection**: When reviewing a module or service, inspect **all** relevant source files (not only the single active file), and flag entrypoints (`main.py`, `index.ts`) that mix composition-root wiring with all domain route handlers once the codebase uses modular/domain folders.
 
 ### 3. Error Handling & Resilience
 - Are exceptions specific, or are broad catch blocks silently swallowing errors?

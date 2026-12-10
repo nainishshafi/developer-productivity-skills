@@ -1,7 +1,7 @@
 ---
 name: java-developer
 description: Comprehensive architectural and engineering guidance for modern Java (17/21/25 LTS) and Spring Boot 3+. Covers zero-reflection execution (MethodHandles, VarHandle, MapStruct), low-latency architecture and mechanical sympathy (CPU cache lines, false sharing, @Contended, off-heap FFM Arena, LMAX Disruptor, Chronicle Queue), data pipelines (Spring Batch, JdbcTemplate streaming, chunk-oriented processing without GC bottlenecks), and ArchUnit architecture testing. Use when asked to "write java code", "develop java service", "java architecture best practices", "spring boot best practices", "low latency java", "spring batch pipeline", "zero reflection java", "optimize jvm", "migrate to spring boot 3", or "archunit testing".
-version: 1.3.1
+version: 1.3.2
 ---
 
 # Java Developer Skill
