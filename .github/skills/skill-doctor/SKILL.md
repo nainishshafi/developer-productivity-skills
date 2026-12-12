@@ -2,7 +2,7 @@
 name: skill-doctor
 description: >-
   Reads unprocessed learnings from project-memory (journal and ledger), triages whether each lesson should update an existing skill, scaffold a new skill via skill-creator, or be skipped, applies anti-bloat edits to the right skill module, audits and optimizes existing skills (diagnosing vague triggers, bloated instructions, orphan assets, edge-case blind spots, and missing verification steps to propose targeted patches), and marks learnings as promoted. Runs periodically inside software-factory-agent or on demand. Use when asked to "skill doctor", "run skill doctor", "update skills from memory", "evolve skills from learnings", "heal skills", "promote learnings to skills", "audit skill health", "audit skill", "optimize skill", or "inspect skill quality".
-version: 1.3.0
+version: 1.4.0
 ---
 
 # Skill Doctor
@@ -26,17 +26,19 @@ Closed-loop continuous improvement skill that converts hard-won `project-memory`
 
 Process every newly established learning in the same task. For a reusable rule, update its owning skill as soon as the evidence is sufficient; saving memory alone is incomplete. Do not wait for a batch threshold, another user request, or final delivery. Deduplicate rules already enforced and keep transient task details in memory. Validate the patch and global visibility before marking it promoted. If permissions or unresolved evidence block promotion, record and disclose the specific pending target instead of claiming completion.
 
-### Step 1 — Harvest Unprocessed Learnings
+### Step 1 — Harvest Unprocessed & Current-Session Learnings
 
-Retrieve pending `journal` and `ledger` learnings via the `project-memory` MCP tool `get_unprocessed_learnings`, or run the diagnostic CLI:
+1. **Project Memory:** Retrieve pending `journal` and `ledger` learnings via the `project-memory` MCP tool `get_unprocessed_learnings`, or run the diagnostic CLI:
 
-```powershell
-.\.venv\Scripts\python.exe .github/skills/skill-doctor/scripts/skill-doctor.py diagnose
-```
+   ```powershell
+   .\.venv\Scripts\python.exe .github/skills/skill-doctor/scripts/skill-doctor.py diagnose
+   ```
 
-*(Prefer local `.venv` (`.\.venv\Scripts\python.exe` / `.venv/bin/python`) or shared `agent-venv` (`$env:USERPROFILE\.gemini\agent-venv\Scripts\python.exe` / `~/.gemini/agent-venv/bin/python`).)*
+   *(Prefer local `.venv` (`.\.venv\Scripts\python.exe` / `.venv/bin/python`) or shared `agent-venv` (`$env:USERPROFILE\.gemini\agent-venv\Scripts\python.exe` / `~/.gemini/agent-venv/bin/python`).)*
 
-If `0` pending learnings exist, run `audit-skills` to verify repository health and exit cleanly.
+2. **Current-Session Learnings:** Sweep the active conversation for **all** reusable lessons not yet promoted (user corrections, bugs diagnosed, API/runtime traps, and architectural refactors), even if they were not saved to `project-memory`. Do not skip promotion or exit early just because `get_unprocessed_learnings` returns `0`.
+
+If `0` pending memory learnings **and** `0` unpromoted session learnings exist, run `audit-skills` to verify repository health and exit cleanly.
 
 ---
 

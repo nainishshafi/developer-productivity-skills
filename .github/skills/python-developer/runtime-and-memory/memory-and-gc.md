@@ -86,3 +86,22 @@ class Measurement:
         self.value = value
 ```
 *(Or use `@dataclass(slots=True)` which automatically builds `__slots__` for you).*
+
+---
+
+## 5. Deterministic Resource Cleanup (`sqlite3.connect` Trap)
+
+In Python's standard `sqlite3` module, `with sqlite3.connect(...) as con:` only commits or rolls back transactions—**it does not close the connection**. Leaving connections open in WAL mode or polling loops can hold read snapshots or file handles until GC runs.
+
+```python
+# ❌ ANTI-PATTERN: Connection remains open after exiting the `with` block
+with sqlite3.connect(db_path) as con:
+    rows = con.execute("SELECT * FROM ticks").fetchall()
+
+# ✅ BEST PRACTICE: Deterministic close via contextlib.closing
+import contextlib
+import sqlite3
+
+with contextlib.closing(sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)) as con:
+    rows = con.execute("SELECT * FROM ticks").fetchall()
+```

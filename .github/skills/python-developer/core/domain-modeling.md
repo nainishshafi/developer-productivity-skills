@@ -84,3 +84,10 @@ from typing import Protocol, runtime_checkable
 class Notifier(Protocol):
     async def send_notification(self, recipient: str, body: str) -> None: ...
 ```
+
+---
+
+## 5. Single-Builder Context & Thread-Safe C-Extension IPC
+
+- **Single-Builder Context (SSOT):** Never manually construct the same multi-field context `@dataclass` in multiple runners or endpoints—centralize construction in one `build_*_context(...)` factory so adding new domain features doesn't cause multi-file ripple edits.
+- **Persistent C-Extension IPC Under Threads:** In multi-threaded servers (`ThreadingHTTPServer`), never `initialize()`/`shutdown()` a shared C-extension IPC session per request (race conditions cause IPC disconnects). Keep the session open behind a `threading.RLock()` and reset only on failure.
