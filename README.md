@@ -52,7 +52,7 @@ These skills provide ready-made workflows for modern software engineering across
 | [`scan-halucinated-tests`](#scan-halucinated-tests) | **Architecture & Quality** | Cross-validates test symbols against AST ground truth | `"scan for hallucinated tests"` |
 | [`trace-code-context`](#trace-code-context) | **Architecture & Quality** | AST symbol extraction, callers/callees & Mermaid graph | `"trace code context"` |
 | [`eval-driven-development`](#eval-driven-development) | **Testing & Quality** | Methodology for improving LLM system quality via iterative evaluation cycles | `"run evals"` |
-| [`playwright-tester`](#playwright-tester) | **Testing & Quality** | End-to-End browser test automation with Microsoft Playwright | `"write playwright tests"` |
+| [`ui-testing`](#ui-testing) | **Testing & Quality** | Unified UI testing: scripted E2E with Playwright & autonomous property-based UI fuzzing with Bombadil | `"write playwright tests"`, `"write bombadil tests"`, `"ui testing"` |
 | [`bdd-gherkin-tester`](#bdd-gherkin-tester) | **Testing & Quality** | BDD Gherkin & BDD runner integration (`playwright-bdd`, `pytest-bdd`, Cucumber, Reqnroll) | `"write gherkin feature"` |
 | [`test-data-creator`](#test-data-creator) | **Testing & Quality** | Schema-aware SQL batching, JSON mocks & high-volume load test data (Pareto 80/20) | `"generate test data"` |
 | [`site-reliability-engineer`](#site-reliability-engineer) | **Diagnostics & SRE** | Linux, Windows, Azure & K8s SRE triage, SLOs, SSH & log analysis (`kubectl`, `awk`, `jq`) | `"troubleshoot production incident"` |
@@ -205,13 +205,15 @@ Cross-validates test files against real source code AST to catch phantom functio
 Generates authoritative ground-truth Markdown context files covering defined symbols, imports, callers, callees, and Mermaid call graphs via AST extraction.
 - **Trigger phrases:** `"trace code context"`, `"analyze this file"`, `"show callers and callees"`, `"generate a code context file"`, `"map dependencies for X"`.
 
-### `playwright-tester`
-Architectural and engineering guidance for End-to-End (E2E) browser test automation using Microsoft Playwright across TypeScript/Node.js, Python, Java, and C# / .NET. Covers `playwright.config.ts` setup, Page Object Models (POM) with accessible locators, fixture injection, auto-waiting, web-first assertions, network mocking (`page.route`), authenticated state reuse (`storageState`), Trace Viewer diagnostics, and parallel CI sharding.
-- **Trigger phrases:** `"write playwright tests"`, `"playwright e2e"`, `"e2e browser test"`, `"test with playwright"`, `"playwright page object"`, `"playwright locators"`, `"playwright java"`, `"playwright c#"`, `"playwright trace"`.
-- **Supported environments:** TypeScript / Node.js (`@playwright/test`), Python (`pytest-playwright`), Java (`com.microsoft.playwright`), C# / .NET (`Microsoft.Playwright`).
+### `ui-testing`
+Unified architectural and engineering guidance for UI testing across two complementary paradigms:
+- **Playwright (Scripted E2E Browser Testing)**: End-to-End browser test automation across TypeScript/Node.js, Python, Java, and C# / .NET (`playwright.config.ts`, Page Object Models with accessible locators, fixture injection, auto-waiting, web-first assertions, `page.route`, `storageState`, Trace Viewer diagnostics, and parallel CI sharding).
+- **Bombadil (`antithesishq/bombadil` — Property-Based UI Testing & Fuzzing)**: Autonomous exploration across Chrome web apps and Terminal UIs (TUIs) using the 4-phase loop (extract state, evaluate properties, select/perform action, await events), state extractors (`extract`), Linear Temporal Logic properties (`always`, `eventually`, `now`, `next`, `implies`, `.within`), weighted action generators (`actions`, `weighted`), and trace shrinking.
+- **Trigger phrases:** `"ui testing"`, `"write playwright tests"`, `"playwright e2e"`, `"e2e browser test"`, `"write bombadil tests"`, `"property-based ui testing"`, `"bombadil spec"`, `"autonomous ui fuzzing"`, `"temporal ui properties"`, `"test tui with bombadil"`.
+- **Supported environments:** Playwright (`@playwright/test`, `pytest-playwright`, Java, C# / .NET) & Bombadil (`@antithesishq/bombadil`, Rust CLI `bombadil`, Chrome & TUIs).
 
 ### `bdd-gherkin-tester`
-Architectural and engineering guidance for Behavior-Driven Development (BDD) using Gherkin and BDD test runners across TypeScript/Node.js, Python, Java, and C# / .NET (paired with `playwright-tester` for core Playwright mechanics). Covers declarative scenario design, `bddgen` tag filtering, step definitions with parameter expressions, and BDD fixture injection.
+Architectural and engineering guidance for Behavior-Driven Development (BDD) using Gherkin and BDD test runners across TypeScript/Node.js, Python, Java, and C# / .NET (paired with `ui-testing` for core Playwright mechanics). Covers declarative scenario design, `bddgen` tag filtering, step definitions with parameter expressions, and BDD fixture injection.
 - **Trigger phrases:** `"write gherkin feature"`, `"gherkin playwright"`, `"playwright bdd"`, `"cucumber"`, `"pytest-bdd"`, `"reqnroll"`, `"bddgen"`, `"bdd e2e testing"`.
 - **Supported environments:** TypeScript / Node.js (`playwright-bdd`), Python (`pytest-bdd`), Java (`playwright` + `cucumber-jvm`), C# / .NET (`Microsoft.Playwright` + `Reqnroll`/`SpecFlow`).
 
